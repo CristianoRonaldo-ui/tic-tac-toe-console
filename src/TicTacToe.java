@@ -9,8 +9,21 @@ public class TicTacToe {
         while (true) {
             board.print();
             System.out.print("Player " + currentPlayer + ", enter row and column (0-2): ");
-            int row = scanner.nextInt();
-            int col = scanner.nextInt();
+            String[] parts = scanner.nextLine().trim().split("\\s+");
+            if (parts.length != 2) {
+                System.out.println("Please enter exactly two numbers.");
+                continue;
+            }
+
+            int row;
+            int col;
+            try {
+                row = Integer.parseInt(parts[0]);
+                col = Integer.parseInt(parts[1]);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter numbers only.");
+                continue;
+            }
 
             if (!board.placeMove(row, col, currentPlayer)) {
                 System.out.println("Invalid move, try again.");
