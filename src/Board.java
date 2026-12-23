@@ -72,6 +72,17 @@ public class Board {
         return mainCount == SIZE || antiCount == SIZE;
     }
 
+    public boolean isFull() {
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
+                if (grid[row][col] == EMPTY) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     public void print() {
         System.out.println("  0   1   2");
         for (int row = 0; row < SIZE; row++) {
