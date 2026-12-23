@@ -13,6 +13,17 @@ public class Board {
         }
     }
 
+    public boolean placeMove(int row, int col, char player) {
+        if (row < 0 || row >= SIZE || col < 0 || col >= SIZE) {
+            return false;
+        }
+        if (grid[row][col] != EMPTY) {
+            return false;
+        }
+        grid[row][col] = player;
+        return true;
+    }
+
     public void print() {
         System.out.println("  0   1   2");
         for (int row = 0; row < SIZE; row++) {
