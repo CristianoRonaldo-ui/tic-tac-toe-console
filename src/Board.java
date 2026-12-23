@@ -24,6 +24,54 @@ public class Board {
         return true;
     }
 
+    public boolean hasWon(char player) {
+        return checkRows(player) || checkColumns(player) || checkDiagonals(player);
+    }
+
+    private boolean checkRows(char player) {
+        for (int row = 0; row < SIZE; row++) {
+            int count = 0;
+            for (int col = 0; col < SIZE; col++) {
+                if (grid[row][col] == player) {
+                    count++;
+                }
+            }
+            if (count == SIZE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean checkColumns(char player) {
+        for (int col = 0; col < SIZE; col++) {
+            int count = 0;
+            for (int row = 0; row < SIZE; row++) {
+                if (grid[row][col] == player) {
+                    count++;
+                }
+            }
+            if (count == SIZE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean checkDiagonals(char player) {
+        int mainCount = 0;
+        int antiCount = 0;
+        for (int i = 0; i < SIZE; i++) {
+            if (grid[i][i] == player) {
+                mainCount++;
+            }
+            if (grid[i][SIZE - 1 - i] == player) {
+                antiCount++;
+            }
+        }
+        return mainCount == SIZE || antiCount == SIZE;
+    }
+
     public void print() {
         System.out.println("  0   1   2");
         for (int row = 0; row < SIZE; row++) {
